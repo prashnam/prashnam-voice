@@ -88,8 +88,8 @@ class TTS:
             self.device = "cpu"
 
     @torch.inference_mode()
-    def _synthesize(self, text: str, voice: str, pace: str) -> np.ndarray:
-        description = _voice_description(voice, pace)
+    def _synthesize(self, text: str, voice: str, pace: str, description: str | None = None) -> np.ndarray:
+        description = description or _voice_description(voice, pace)
         desc_in = self.tokenizer(description, return_tensors="pt").to(self.device)
         prompt_in = self.prompt_tokenizer(text, return_tensors="pt").to(self.device)
 
@@ -129,11 +129,12 @@ class TTS:
         out_path: Path,
         voice: str | None = None,
         pace: str = DEFAULT_PACE,
+        description: str | None = None,
     ) -> Path:
         if lang_code not in LANGUAGES:
             raise ValueError(f"Unsupported language: {lang_code}")
         speaker = voice or LANGUAGES[lang_code].voice
-        audio = self._synthesize(text, speaker, pace)
+        audio = self._synthesize(text, speaker, pace, description=description)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         sf.write(out_path, audio, self.sampling_rate)
         return out_path
