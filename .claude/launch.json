@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "anuvaad",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/Users/chiragpatnaik/Code/Browser/Anuvaad"],
+      "port": 8765
+    },
+    {
+      "name": "prashnam-voice",
+      "runtimeExecutable": "/Users/chiragpatnaik/Code/prashnam-voice/.venv/bin/prashnam-voice",
+      "runtimeArgs": ["serve", "--port", "8766"],
+      "port": 8766
+    }
+  ]
+}
